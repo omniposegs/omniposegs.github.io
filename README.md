@@ -44,6 +44,7 @@ Ground Truth uses the supplied textured YCB models and object poses. The viewer 
 The SM1 run keeps all 890 video frames. Rejected poses at frames 590–593 are stored as null, so the viewer hides the mesh and overlay during that interval.
 Selecting a sequence opens Ours when available and otherwise shows Ground Truth. AP10 through AP14 use the 766-frame runs from
 `omniposegs/outputs/ho3d_ap10`, `ho3d_ap11`, `ho3d_ap12`, `ho3d_ap13`, and `ho3d_ap14`.
+SB11 uses all 1,687 poses and the cleaned mesh from `omniposegs/outputs/ho3d_sb11_retry`.
 The viewer uses the cleaned TSDF mesh and the inverse of each trajectory matrix,
 converted to OpenGL coordinates. The other sequences have Ground Truth only.
 
