@@ -1,0 +1,48 @@
+/* Placeholder surfaces for the template's empty media slots. */
+.media-placeholder {
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+  padding: .75rem;
+  text-align: center;
+  font-size: 1rem;
+  color: #4a4a4a;
+  background: #f5f5f5;
+  border: 1px dashed #b5b5b5;
+  border-radius: 5px;
+}
+.publication-video > video, .publication-video > .media-placeholder {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.teaser .container { width: 100%; }
+#teaser .media-placeholder { aspect-ratio: 5 / 2; }
+#teaser video { width: 100%; }
+.external-link[aria-disabled="true"] { cursor: default; }
+
+.sm2-video, .sm2-viewer {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 5px;
+  background: #f5f5f5;
+}
+.sm2-viewer { position: relative; }
+.sm2-viewer canvas { display: block; width: 100%; height: 100%; }
+#sm2-status { position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem; text-align: center; }
+#sm2-status[hidden] { display: none; }
+.sm2-view-controls { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .5rem; }
+.sm2-pills { gap: .25rem; }
+.sm2-pills.buttons .button:not(:last-child) { margin-right: 0; }
+.wild-preview {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+#milk-viewer { position: relative; }
+#milk-viewer canvas { display: block; width: 100%; height: 100%; }
+#milk-status { position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem; text-align: center; }
+#milk-status[hidden] { display: none; }
+#in-the-wild figcaption { margin-top: 1rem; }

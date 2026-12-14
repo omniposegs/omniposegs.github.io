@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="OmniPoseGS research project page">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OmniPoseGS: Joint Online 3D Surface Reconstruction and 6DoF Object Pose Tracking via 2D Gaussian Splatting</title>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="stylesheet" href="./static/css/placeholders.css">
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script defer src="./content.js"></script>
+  <script defer src="./site.js"></script>
+  <script type="module" src="./sm2-viewer.js"></script>
+  <script type="module" src="./milk-viewer.js"></script>
+</head>
+<body>
+
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-3 publication-title" id="project-title"></h1>
+            <div class="is-size-5 publication-authors" id="authors"></div>
+            <div class="is-size-5 publication-authors" id="affiliations"></div>
+            <div class="column has-text-centered">
+              <div class="publication-links" id="resources"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body">
+        <div id="teaser"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3 has-text-centered">Abstract</h2>
+          <div class="content has-text-justified" id="abstract"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3 has-text-centered">Overview</h2>
+          <div id="method-media"></div>
+          <p class="content has-text-justified" id="method-text"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="interactive-results" aria-labelledby="interactive-heading">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered" id="interactive-heading">Interactive Results</h2>
+      <h3 class="title is-5 has-text-centered">Dataset</h3>
+      <div class="buttons is-centered sm2-pills" role="group" aria-label="HO3D sequence">
+        <button type="button" class="button is-rounded is-info" data-sequence="SM1" aria-pressed="true" disabled>HO3D SM1</button>
+        <button type="button" class="button is-rounded" data-sequence="AP10" aria-pressed="false" disabled>HO3D AP10</button>
+        <button type="button" class="button is-rounded" data-sequence="AP11" aria-pressed="false" disabled>HO3D AP11</button>
+        <button type="button" class="button is-rounded" data-sequence="AP12" aria-pressed="false" disabled>HO3D AP12</button>
+        <button type="button" class="button is-rounded" data-sequence="AP13" aria-pressed="false" disabled>HO3D AP13</button>
+        <button type="button" class="button is-rounded" data-sequence="AP14" aria-pressed="false" disabled>HO3D AP14</button>
+        <button type="button" class="button is-rounded" data-sequence="MPM10" aria-pressed="false" disabled>HO3D MPM10</button>
+        <button type="button" class="button is-rounded" data-sequence="MPM11" aria-pressed="false" disabled>HO3D MPM11</button>
+        <button type="button" class="button is-rounded" data-sequence="MPM12" aria-pressed="false" disabled>HO3D MPM12</button>
+        <button type="button" class="button is-rounded" data-sequence="MPM13" aria-pressed="false" disabled>HO3D MPM13</button>
+        <button type="button" class="button is-rounded" data-sequence="MPM14" aria-pressed="false" disabled>HO3D MPM14</button>
+        <button type="button" class="button is-rounded" data-sequence="SB11" aria-pressed="false" disabled>HO3D SB11</button>
+        <button type="button" class="button is-rounded" data-sequence="SB13" aria-pressed="false" disabled>HO3D SB13</button>
+      </div>
+      <div class="buttons is-centered sm2-pills" role="group" aria-label="Pose and reconstruction method">
+        <button type="button" class="button is-rounded" data-sm2-method="ground-truth" aria-pressed="false" disabled>Ground Truth</button>
+        <button type="button" class="button is-rounded is-info" data-sm2-method="ours" aria-pressed="true" disabled>Ours</button>
+      </div>
+      <div class="columns">
+        <div class="column">
+          <h3 class="title is-5 has-text-centered">Pose tracking</h3>
+          <video id="sm2-video" class="sm2-video" controls muted playsinline preload="metadata"
+                 src="./assets/ho3d-eval/SM1-ours.mp4" poster="./assets/ho3d-eval/SM1-ours.jpg"
+                 aria-label="HO3D SM1 pose tracking"></video>
+        </div>
+        <div class="column">
+          <h3 class="title is-5 has-text-centered">3D model</h3>
+          <div id="sm2-viewer" class="sm2-viewer" aria-label="Interactive SM1 reconstruction">
+            <p id="sm2-status" role="status">Loading 3D viewer. If you opened this file directly, serve the site over HTTP.</p>
+          </div>
+          <div class="sm2-view-controls">
+            <p class="is-size-7">Drag to rotate. Scroll or pinch to zoom.</p>
+            <button type="button" class="button is-small" id="sm2-reset" disabled>Reset view</button>
+          </div>
+        </div>
+      </div>
+      <p class="help has-text-centered" id="sm2-frame" aria-live="off"></p>
+      <p class="help has-text-centered">The cyan line marks the projected 3D mesh silhouette.</p>
+      <p class="help has-text-centered">RGB frames and reference poses from
+        <a href="https://github.com/shreyashampali/ho3d">HO3D</a>. Ground Truth uses the HO3D YCB models.
+        Sequences open with Ours when available. Select Ground Truth to compare.</p>
+    </div>
+  </section>
+
+  <section class="section" id="in-the-wild" aria-labelledby="wild-heading">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered" id="wild-heading">Our Method in the Wild</h2>
+      <h3 class="title is-5 has-text-centered">Milk jug</h3>
+      <div class="columns">
+        <figure class="column">
+          <video class="wild-preview" controls muted playsinline preload="metadata"
+                 src="./assets/milk-jug/tracking.mp4" poster="./assets/milk-jug/tracking.jpg"
+                 aria-label="Milk jug tracking with a projected mesh outline and pose axes"></video>
+          <figcaption class="has-text-centered">Pose tracking over time</figcaption>
+        </figure>
+        <figure class="column">
+          <div class="wild-preview" id="milk-viewer" aria-label="Interactive milk jug reconstruction">
+            <p id="milk-status" role="status">Load the page over HTTP to view the 3D reconstruction.</p>
+          </div>
+          <figcaption class="has-text-centered">Synchronized reconstruction · drag to rotate, scroll to zoom</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <h2 class="title is-3 has-text-centered">BibTeX</h2>
+      <pre><code id="bibtex"></code></pre>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered" id="footer-links"></div>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>This page adapts the <a href="https://nerfies.github.io/">Nerfies</a>
+            <a href="https://github.com/nerfies/nerfies.github.io">website template</a>
+            and is licensed under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
+            Creative Commons Attribution-ShareAlike 4.0 International</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
