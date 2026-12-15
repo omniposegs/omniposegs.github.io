@@ -46,3 +46,15 @@
 #milk-status { position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem; text-align: center; }
 #milk-status[hidden] { display: none; }
 #in-the-wild figcaption { margin-top: 1rem; }
+
+.ho3d-sequences {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(4.25rem, 1fr));
+  gap: .375rem;
+  margin-bottom: 1rem;
+}
+
+.ho3d-sequences .button {
+  padding-inline: .25rem;
+  font-size: .875rem;
+}
