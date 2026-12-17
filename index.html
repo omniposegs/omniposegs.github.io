@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="./static/css/placeholders.css">
   <script defer src="./static/js/fontawesome.all.min.js"></script>
   <script defer src="./content.js?v=2"></script>
-  <script defer src="./site.js?v=2"></script>
+  <script defer src="./site.js?v=3"></script>
   <script type="module" src="./sm2-viewer.js"></script>
   <script type="module" src="./milk-viewer.js"></script>
 </head>
@@ -168,6 +168,34 @@
             <p id="milk-status" role="status">Load the page over HTTP to view the 3D reconstruction.</p>
           </div>
           <figcaption class="has-text-centered">Synchronized reconstruction · drag to rotate, scroll to zoom</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="desk-heading">
+    <div class="container is-max-desktop has-text-centered">
+      <h2 class="title is-3" id="desk-heading">Scene-Level Reconstruction</h2>
+      <h3 class="title is-5 has-text-centered">TUM RGB-D · Freiburg 1 Desk2 · Fused TSDF mesh</h3>
+      <div class="desk-results">
+        <figure>
+          <video id="desk-rgb" controls muted playsinline preload="none" width="640" height="480"
+                 src="./assets/desk2/rgb.mp4" poster="./assets/desk2/rgb.webp"
+                 aria-label="TUM Desk2 RGB camera sequence"></video>
+          <figcaption>RGB input</figcaption>
+        </figure>
+        <figure>
+          <div id="desk-viewer">
+            <img loading="lazy" width="1200" height="675" src="./assets/desk2/preview.webp"
+                 alt="Reconstructed desks, monitors and windows in the Desk2 sequence">
+            <button class="button is-dark is-rounded" id="desk-load">Load interactive 3D · 2.1 MB</button>
+          </div>
+          <figcaption>3D reconstruction</figcaption>
+          <div id="desk-controls" hidden>
+            <label class="checkbox"><input type="checkbox" id="desk-surface"> Geometry only</label>
+            <p class="help">Drag to rotate · Scroll or pinch to zoom · Right-drag or use two fingers to pan</p>
+          </div>
+          <p class="help" id="desk-status" role="status"></p>
         </figure>
       </div>
     </div>

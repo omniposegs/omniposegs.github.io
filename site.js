@@ -68,3 +68,23 @@ byId("method-media").append(media(project.method));
 
 byId("bibtex").textContent = project.bibtex || "BibTeX citation to be added.";
 
+
+byId("desk-load").addEventListener("click", async (event) => {
+  const button = event.currentTarget;
+  const status = byId("desk-status");
+  button.disabled = true;
+  button.classList.add("is-loading");
+  status.textContent = "Loading Desk2…";
+  try {
+    const { showDesk } = await import("./desk-viewer.js");
+    await showDesk(byId("desk-viewer"), byId("desk-surface"));
+    byId("desk-controls").hidden = false;
+    byId("desk-surface").focus({ preventScroll: true });
+    status.textContent = "";
+  } catch (error) {
+    console.error(error);
+    button.disabled = false;
+    button.classList.remove("is-loading");
+    status.textContent = "Could not open the 3D view. Check your connection and WebGL support, then retry.";
+  }
+});

@@ -191,3 +191,20 @@ body {
   .ho3d-metrics td { padding: .5rem .2rem; }
   .ho3d-metrics thead span { display: block; }
 }
+
+#desk-rgb { display: block; max-width: 640px; margin: auto; width: 100%; height: auto; border-radius: 12px; }
+.desk-results { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+.desk-results figcaption { margin-top: .75rem; }
+#desk-viewer {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #f3f6f8;
+  border-radius: 12px;
+  overflow: hidden;
+}
+#desk-viewer img { width: 100%; height: 100%; object-fit: contain; }
+#desk-load { position: absolute; left: 50%; bottom: 6%; transform: translateX(-50%); }
+#desk-controls { margin-top: 1rem; }
+@media (max-width: 600px) {
+  #desk-load { font-size: .875rem; }
+}
