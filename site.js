@@ -35,23 +35,6 @@ function media(item, { autoplay = false } = {}) {
   return image;
 }
 
-const title = [project.name, project.subtitle].filter(Boolean).join(": ");
-document.title = title;
-byId("project-title").textContent = title;
-for (const [index, author] of project.authors.entries()) {
-  const block = create("span", "author-block");
-  const name = create(author.url ? "a" : "span", "", author.name);
-  if (author.url) name.href = author.url;
-  block.append(name, create("sup", "", author.affiliation));
-  if (index < project.authors.length - 1) block.append(", ");
-  byId("authors").append(block, " ");
-}
-for (const [index, affiliation] of project.affiliations.entries()) {
-  const block = create("span", "author-block");
-  block.append(create("sup", "", affiliation.number), affiliation.name);
-  if (index < project.affiliations.length - 1) block.append(", ");
-  byId("affiliations").append(block, " ");
-}
 for (const resource of project.resources) {
   const wrapper = create("span", "link-block");
   const link = create("a", "external-link button is-normal is-rounded is-dark");
@@ -81,8 +64,6 @@ if (project.resources.some(resource => !resource.url)) {
 
 byId("teaser").append(media(project.teaser, { autoplay: true }));
 
-byId("abstract").append(...project.abstract.map((paragraph) => create("p", "", paragraph)));
-byId("method-text").textContent = project.method.description;
 byId("method-media").append(media(project.method));
 
 byId("bibtex").textContent = project.bibtex || "BibTeX citation to be added.";

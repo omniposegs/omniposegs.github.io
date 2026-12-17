@@ -151,3 +151,43 @@ body {
   width: 100%;
   margin-bottom: 1rem;
 }
+
+.ho3d-metrics {
+  width: 100%;
+  max-width: 46rem;
+  margin: auto;
+  font-size: .9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ho3d-metrics caption {
+  padding-bottom: 1rem;
+  color: #576574;
+}
+
+.ho3d-metrics th,
+.ho3d-metrics td {
+  padding: .45rem 1rem;
+  border-bottom: 1px solid #e5eaf0;
+  vertical-align: middle;
+}
+
+.ho3d-metrics tr > :not(:first-child) { text-align: right; }
+.ho3d-metrics thead { background: #f4f6f8; }
+.ho3d-metrics thead span { white-space: nowrap; }
+.ho3d-metrics tbody th { font-weight: 500; }
+.ho3d-metrics tbody tr:hover { background: #f6faff; }
+
+.ho3d-metrics tfoot {
+  background: #eaf5ff;
+  color: #145484;
+  font-weight: 700;
+}
+
+@media (max-width: 540px) {
+  #quantitative-results { padding-inline: .75rem; }
+  .ho3d-metrics { font-size: clamp(.75rem, 3.4vw, .875rem); }
+  .ho3d-metrics th,
+  .ho3d-metrics td { padding: .5rem .2rem; }
+  .ho3d-metrics thead span { display: block; }
+}

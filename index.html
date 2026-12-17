@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="description" content="OmniPoseGS research project page">
+  <meta name="description" content="OmniPoseGS tracks 6DoF object poses and reconstructs 3D surfaces online from RGB-D video using 2D Gaussian Splatting. Explore interactive HO3D results.">
+  <link rel="canonical" href="https://omniposegs.github.io/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OmniPoseGS: Joint Online 3D Surface Reconstruction and 6DoF Object Pose Tracking via 2D Gaussian Splatting</title>
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
@@ -11,8 +12,8 @@
   <link rel="stylesheet" href="./static/css/index.css">
   <link rel="stylesheet" href="./static/css/placeholders.css">
   <script defer src="./static/js/fontawesome.all.min.js"></script>
-  <script defer src="./content.js"></script>
-  <script defer src="./site.js"></script>
+  <script defer src="./content.js?v=2"></script>
+  <script defer src="./site.js?v=2"></script>
   <script type="module" src="./sm2-viewer.js"></script>
   <script type="module" src="./milk-viewer.js"></script>
 </head>
@@ -25,9 +26,8 @@
       <div class="container is-max-desktop">
         <div class="columns is-centered">
           <div class="column has-text-centered">
-            <h1 class="title is-3 publication-title" id="project-title"></h1>
-            <div class="is-size-5 publication-authors" id="authors"></div>
-            <div class="is-size-5 publication-authors" id="affiliations"></div>
+            <h1 class="title is-3 publication-title" id="project-title">OmniPoseGS: Joint Online 3D Surface Reconstruction and 6DoF Object Pose Tracking via 2D Gaussian Splatting</h1>
+            <div class="is-size-5 publication-authors" id="authors"><span class="author-block">Sriram Srinivasan</span></div>
             <div class="column has-text-centered">
               <div class="publication-links" id="resources"></div>
             </div>
@@ -50,7 +50,7 @@
       <div class="columns is-centered has-text-centered">
         <div class="column is-four-fifths">
           <h2 class="title is-3 has-text-centered">Abstract</h2>
-          <div class="content has-text-justified" id="abstract"></div>
+          <div class="content has-text-justified" id="abstract"><p>Online 6DoF pose tracking and 3D reconstruction of previously unseen objects remain challenging due to partial observations, occlusions, and accumulated pose drift. We present OmniPoseGS, a unified framework for online object pose tracking and surface reconstruction from RGB-D sequences without requiring prior object models. Our approach combines feature-based pose estimation, geometric pose graph optimization, and incremental 2D Gaussian Splatting. A dynamically maintained keyframe memory supports local pose refinement, tracking recovery, and global consistency through geometrically verified loop closures. We introduce a viewpoint-aware keyframe selection strategy that promotes surface coverage while reducing redundant observations. Object geometry and appearance are incrementally learned through differentiable rendering of oriented 2D Gaussians, guided by photometric, depth, normal, and geometric regularization losses. The Gaussian representation adapts to subsequent pose corrections, maintaining consistency between the reconstructed surface and the estimated trajectory. On the HO3D v3 dataset, OmniPoseGS achieves an ADD AUC of 89.197%, an ADD-S AUC of 95.456%, and a raw Chamfer distance of 0.403 cm. These results demonstrate the effectiveness of our approach in achieving accurate 6DoF object tracking and geometrically precise surface reconstruction within a unified online framework.</p></div>
         </div>
       </div>
     </div>
@@ -62,7 +62,7 @@
         <div class="column is-four-fifths">
           <h2 class="title is-3 has-text-centered">Overview</h2>
           <div id="method-media"></div>
-          <p class="content has-text-justified" id="method-text"></p>
+          <p class="content has-text-justified" id="method-text">OmniPoseGS jointly tracks and reconstructs objects from segmented RGB-D sequences. First, feature correspondences are lifted into 3D to estimate an initial pose using RANSAC. A local pose graph then refines the current pose alongside selected keyframes through geometric alignment. Refined poses are stored in a keyframe memory, while loop closure ensures global consistency. Representative views are selected across viewing directions to incrementally reconstruct the object using 2D Gaussian Splatting. The Gaussian representation is optimized through differentiable rendering, capturing both surface geometry and appearance. Together, these components produce a 6DoF pose trajectory, a detailed Gaussian representation, and a metric 3D mesh.</p>
         </div>
       </div>
     </div>
@@ -114,6 +114,41 @@
       <p class="help has-text-centered">RGB frames and reference poses from
         <a href="https://github.com/shreyashampali/ho3d">HO3D</a>. Ground Truth uses the HO3D YCB models.
         Sequences open with Ours when available. Select Ground Truth to compare.</p>
+    </div>
+  </section>
+
+  <section class="section" id="quantitative-results" aria-labelledby="metrics-heading">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered" id="metrics-heading">Quantitative Results</h2>
+      <table class="ho3d-metrics">
+        <caption>HO3D validation set · 13 sequences</caption>
+        <thead>
+          <tr>
+            <th scope="col">Sequence</th>
+            <th scope="col">ADD AUC <span>(%) ↑</span></th>
+            <th scope="col">ADD-S AUC <span>(%) ↑</span></th>
+            <th scope="col">CD <span>(cm) ↓</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">AP10</th><td>90.504</td><td>96.076</td><td>0.335</td></tr>
+          <tr><th scope="row">AP11</th><td>81.781</td><td>93.513</td><td>0.570</td></tr>
+          <tr><th scope="row">AP12</th><td>87.795</td><td>94.866</td><td>0.438</td></tr>
+          <tr><th scope="row">AP13</th><td>77.335</td><td>92.492</td><td>0.710</td></tr>
+          <tr><th scope="row">AP14</th><td>95.031</td><td>97.397</td><td>0.341</td></tr>
+          <tr><th scope="row">MPM10</th><td>91.764</td><td>96.223</td><td>0.231</td></tr>
+          <tr><th scope="row">MPM11</th><td>87.460</td><td>94.469</td><td>0.298</td></tr>
+          <tr><th scope="row">MPM12</th><td>96.331</td><td>97.992</td><td>0.275</td></tr>
+          <tr><th scope="row">MPM13</th><td>93.004</td><td>97.151</td><td>0.221</td></tr>
+          <tr><th scope="row">MPM14</th><td>93.815</td><td>96.859</td><td>0.224</td></tr>
+          <tr><th scope="row">SB11</th><td>88.914</td><td>95.543</td><td>0.625</td></tr>
+          <tr><th scope="row">SB13</th><td>90.530</td><td>96.274</td><td>0.487</td></tr>
+          <tr><th scope="row">SM1</th><td>85.298</td><td>92.073</td><td>0.484</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">Mean</th><td>89.197</td><td>95.456</td><td>0.403</td></tr>
+        </tfoot>
+      </table>
     </div>
   </section>
 
